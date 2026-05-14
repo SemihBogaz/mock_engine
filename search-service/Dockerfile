@@ -13,7 +13,7 @@ FROM alpine:3.19
 WORKDIR /app
 
 COPY --from=builder /app/server .
-COPY --from=builder /app/../migrations ./migrations
+COPY --from=builder /app/migrations ./migrations
 
 EXPOSE 8080
 

@@ -20,7 +20,7 @@ type Content struct {
 	Score       float64     `json:"score"        db:"score"`
 	Views       int64       `json:"views"        db:"views"`
 	Likes       int64       `json:"likes"        db:"likes"`
-	Duration    int         `json:"duration"     db:"duration"`
+	Duration    string      `json:"duration"     db:"duration"`
 	ReadingTime int         `json:"reading_time" db:"reading_time"`
 	Reactions   int64       `json:"reactions"    db:"reactions"`
 	Tags        []string    `json:"tags"         db:"tags"`
