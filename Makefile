@@ -1,4 +1,4 @@
-.PHONY: run build test migrate down logs
+.PHONY: run build test test-e2e migrate down logs
 
 run:
 	docker-compose up --build
@@ -14,6 +14,11 @@ build:
 
 test:
 	cd search-service && go test ./...
+
+test-e2e:
+	docker-compose -f docker-compose.test.yml up -d --wait; \
+	cd search-service && go test -tags=e2e ./test/... -v; \
+	cd $(CURDIR) && docker-compose -f docker-compose.test.yml down
 
 migrate:
 	docker-compose run --rm api ./server migrate

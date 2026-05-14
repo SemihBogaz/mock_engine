@@ -1,5 +1,3 @@
-version: "3.9"
-
 services:
   api:
     build:
@@ -10,8 +8,6 @@ services:
     environment:
       - DB_URL=postgres://appuser:apppass@db:5432/searchdb?sslmode=disable
       - REDIS_URL=redis:6379
-      - PROVIDER1_URL=${PROVIDER1_URL}
-      - PROVIDER2_URL=${PROVIDER2_URL}
     depends_on:
       db:
         condition: service_healthy
