@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"io"
 	"net/http"
 	"time"
 
@@ -62,7 +63,7 @@ func (p *JSONProvider) Fetch(ctx context.Context) ([]domain.Content, error) {
 	}
 
 	var payload jsonResponse
-	if err := json.NewDecoder(resp.Body).Decode(&payload); err != nil {
+	if err := json.NewDecoder(io.LimitReader(resp.Body, 10<<20)).Decode(&payload); err != nil {
 		return nil, fmt.Errorf("json provider %s: decode: %w", p.name, err)
 	}
 

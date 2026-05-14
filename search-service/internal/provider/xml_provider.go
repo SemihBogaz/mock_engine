@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/xml"
 	"fmt"
+	"io"
 	"net/http"
 	"time"
 
@@ -69,7 +70,7 @@ func (p *XMLProvider) Fetch(ctx context.Context) ([]domain.Content, error) {
 	}
 
 	var feed xmlFeed
-	if err := xml.NewDecoder(resp.Body).Decode(&feed); err != nil {
+	if err := xml.NewDecoder(io.LimitReader(resp.Body, 10<<20)).Decode(&feed); err != nil {
 		return nil, fmt.Errorf("xml provider %s: decode: %w", p.name, err)
 	}
 
