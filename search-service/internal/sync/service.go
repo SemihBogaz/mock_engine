@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"log"
 	gosync "sync"
 
 	"search-service/internal/cache"
@@ -66,7 +67,9 @@ func (s *SyncService) GetProviders(ctx context.Context) ([]domain.Provider, erro
 	}
 
 	if data, jsonErr := json.Marshal(providers); jsonErr == nil {
-		_ = s.cache.Set(ctx, cacheKey, string(data), cache.DefaultTTL)
+		if setErr := s.cache.Set(ctx, cacheKey, string(data), cache.DefaultTTL); setErr != nil {
+			log.Printf("warn: cache set providers: %v", setErr)
+		}
 	}
 
 	return providers, nil
@@ -122,8 +125,7 @@ func (s *SyncService) FetchAndStore(ctx context.Context) (SyncResult, error) {
 	close(results)
 
 	if cacheErr := s.cache.DeleteByPattern(ctx, "search:*"); cacheErr != nil {
-		// non-fatal: log but don't fail the sync
-		_ = cacheErr
+		log.Printf("warn: cache delete pattern search:*: %v", cacheErr)
 	}
 
 	var syncResult SyncResult
