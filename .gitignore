@@ -1,0 +1,24 @@
+# Environment
+.env
+
+# Claude & project specs (not for public repo)
+.claude/
+specs/
+CLAUDE.md
+
+# Build output
+bin/
+
+# Go
+search-service/vendor/
+
+# macOS
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
+
+# Docker volumes (local dev)
+postgres-data/
+redis-data/
